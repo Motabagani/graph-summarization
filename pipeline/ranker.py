@@ -156,6 +156,8 @@ def _summaries(doc, which):
     if doc["part"] not in _W["stores"]:
         _W["stores"][doc["part"]] = GraphStore(_W["graph_dirs"][doc["part"]])
     sim, nsp = _W["stores"][doc["part"]].get(doc["id"])
+    if sim.shape[0] != len(doc["units"]):          # scores saved for another document with the same id
+        return
     if _W["similarity"] == "cosine":
         norms = np.sqrt(np.clip(np.diag(sim), 1e-12, None))
         sim = sim / np.outer(norms, norms)
@@ -186,7 +188,11 @@ def _tune_doc(doc):
 
 def _test_doc(args):
     doc, best = args
-    _, chosen, out, info = next(_summaries(doc, best))
+    got = next(_summaries(doc, best), None)
+    if got is None:
+        return {"id": doc["id"], "skipped": True, "num_sentences": len(doc["sentences"]),
+                "num_units": len(doc["units"]), "graph": {}}
+    _, chosen, out, info = got
     rec = {"id": doc["id"], "summary": " ".join(out), "reference": " ".join(doc["reference"]),
            "selected": [int(c) for c in chosen], "num_sentences": len(doc["sentences"]),
            "num_units": len(doc["units"]), "graph": {k: v for k, v in info.items() if k != "threshold"}}
