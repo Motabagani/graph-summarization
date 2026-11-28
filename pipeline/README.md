@@ -98,8 +98,19 @@ python ranker.py --dataset pubmed \
 ```
 
 Ablations are ranker options on the same saved graphs (no new BERT run): `--ranker pagerank`,
-`--ranker degree`, `--direction position` (PacSum-style, tunes λ1), `--direction none`,
-`--no-negative`. `--encoder tfidf` in the grapher gives Hashim's tf-idf stand-in graph on CPU
+`--ranker degree`, `--direction position` (PacSum-style, tunes λ1), `--direction none`, and the
+source of PageTrust's negative edges, `--negatives nsp | none | dissimilar | redundant`
+(`dissimilar`: the least similar 10% of sentence pairs distrust each other, demoting off-topic
+sentences; `redundant`: the most similar 10% distrust each other instead of endorsing each other;
+`--neg-quantiles` sets the fraction).
+
+**Direction model.** `grapher.py --encoder bert-sop` keeps BERT's similarities but takes direction
+from ALBERT's Sentence Order Prediction head (frozen `albert-base-v2`). SOP was trained to tell two
+pieces of the *same* document in order from the same pieces swapped; BERT's NSP was trained against
+pieces of *other* documents and, on CNN/DM, orders same-article sentences at chance (52.5%).
+`direction_diagnostics.py <graphs folder>` measures this for any run.
+`bash pipeline/slurm/submit_micro.sh` compares NSP vs SOP and the negative-edge options on the same
+documents. `--encoder tfidf` in the grapher gives Hashim's tf-idf stand-in graph on CPU
 (use with `--direction position` or `none`).
 
 **Sanity check:** `python ranker.py --dataset <d> --system lead --test-docs ... --out ...` must give

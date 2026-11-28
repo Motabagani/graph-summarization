@@ -22,7 +22,8 @@ baselines/baselines/collect_results.py picks it up from results/ours/<dataset>/<
     python ranker.py --dataset pubmed --dev-docs work/pubmed/dev.jsonl --dev-graphs work/pubmed/dev.bert \\
         --test-docs work/pubmed/test.jsonl --test-graphs work/pubmed/test.bert \\
         --out ../baselines/results/ours/pubmed/nsp_pagetrust
-    # ablations: --ranker pagerank | degree, --direction position | none, --no-negative
+    # ablations: --ranker pagerank | degree, --direction position | none,
+    #            --negatives nsp | none | dissimilar | redundant
     # sanity check (no graphs needed): --system lead must reproduce the baselines' Lead exactly
 """
 from __future__ import annotations
@@ -89,14 +90,48 @@ class CachedScores:
         return out
 
 
+# --------------------------------------------------------------------------- negative edges
+def add_negatives(W, sim, sentence_ids, mode, q, weight):
+    """Extra distrust edges for PageTrust (applied after bert_graph.build_graph):
+      dissimilar  the q fraction of least similar cross-sentence pairs (that have no edge) distrust
+                  each other, weight -(1 - s): a sentence unrelated to much of the document is
+                  likely off-topic, and PageTrust demotes vertices that are widely distrusted
+      redundant   the q fraction of most similar cross-sentence pairs distrust each other instead of
+                  endorsing each other, weight -s (near-duplicates should not boost each other)
+    s = similarity rescaled to [0, 1] with the same min-max as build_graph."""
+    if mode in ("nsp", "none") or W.shape[0] < 2:
+        return W
+    W = W.copy()
+    n = W.shape[0]
+    iu = np.triu_indices(n, k=1)
+    lo, hi = float(sim[iu].min()), float(sim[iu].max())
+    norm = (sim - lo) / (hi - lo) if hi > lo else np.ones_like(sim)
+    sid = np.asarray(sentence_ids)
+    cross = [(int(i), int(j)) for i, j in zip(*iu) if sid[i] != sid[j]]
+    if not cross:
+        return W
+    vals = np.array([norm[i, j] for i, j in cross])
+    if mode == "dissimilar":
+        cut = np.quantile(vals, q)
+        for (i, j), v in zip(cross, vals):
+            if v <= cut and W[i, j] == 0 and W[j, i] == 0:
+                W[i, j] = W[j, i] = -weight * (1.0 - v)
+    elif mode == "redundant":
+        cut = np.quantile(vals, 1.0 - q)
+        for (i, j), v in zip(cross, vals):
+            if v >= cut:
+                W[i, j] = W[j, i] = -weight * v
+    return W
+
+
 # --------------------------------------------------------------------------- one document
 _W = {}
 
 
-def _init(dataset, graph_dirs, graph_grid, rank_grid, aggregate, system, mode, stemmer):
+def _init(dataset, graph_dirs, graph_grid, rank_grid, aggregate, system, mode, stemmer, similarity="dot"):
     bg = pc.import_bert_graph()
-    _W.update(bg=bg, cfg=pc.summary_config(dataset), stores={}, graph_dirs=graph_dirs,
-              graph_grid=[bg.GraphConfig(**g) for g in graph_grid], rank_grid=rank_grid,
+    _W.update(bg=bg, cfg=pc.summary_config(dataset), stores={}, graph_dirs=graph_dirs, similarity=similarity,
+              graph_grid=[(bg.GraphConfig(**g["graph"]), g["neg"]) for g in graph_grid], rank_grid=rank_grid,
               aggregate=aggregate, system=system, mode=mode,
               rouge=pc.Rouge(("rouge1",) if mode == "tune" else ("rouge1", "rouge2", "rougeL", "rougeLsum"),
                              stemmer))
@@ -121,16 +156,22 @@ def _summaries(doc, which):
     if doc["part"] not in _W["stores"]:
         _W["stores"][doc["part"]] = GraphStore(_W["graph_dirs"][doc["part"]])
     sim, nsp = _W["stores"][doc["part"]].get(doc["id"])
+    if _W["similarity"] == "cosine":
+        norms = np.sqrt(np.clip(np.diag(sim), 1e-12, None))
+        sim = sim / np.outer(norms, norms)
     scores = CachedScores(bg.vertices_from_units(doc["units"], doc["unit_sentence"]), sim, nsp)
     k = 0
-    for gcfg in _W["graph_grid"]:
+    for gcfg, neg in _W["graph_grid"]:
         graph = bg.build_graph(scores, gcfg)
+        W = add_negatives(graph.W, sim, doc["unit_sentence"], neg["negatives"], neg["neg_quantile"],
+                          neg["neg_weight"])
         for r in _W["rank_grid"]:
             if which is None or k == which:
-                unit_scores = _rank(graph.W, r)
-                s = sentence_scores(unit_scores, doc["unit_sentence"], len(sents), _W["aggregate"])
+                unit_scores = _rank(W, r)
+                n_s = max([len(sents)] + [u + 1 for u in doc["unit_sentence"]])
+                s = sentence_scores(unit_scores, doc["unit_sentence"], n_s, _W["aggregate"])[:len(sents)]
                 _, chosen, out = summarize.build_summary(sents, s, _W["cfg"])
-                info = dict(graph.info)
+                info = dict(graph.info, neg_entries=int((W < 0).sum()), nonzero=int((W != 0).sum()))
                 info["all_tied"] = bool(np.ptp(unit_scores) < 1e-12) if len(unit_scores) else True
                 yield k, chosen, out, info
             k += 1
@@ -155,9 +196,14 @@ def _test_doc(args):
 
 
 # --------------------------------------------------------------------------- grids
-def build_grids(a, beta_min, has_nsp):
+def build_grids(a, beta_min, has_nsp, direction_model=None):
     if a.system == "lead":
-        return [{}], [{}]
+        return [{"graph": {}, "neg": {}}], [{}]
+    negatives = "none" if a.no_negative else a.negatives
+    if negatives == "nsp" and str(direction_model).startswith("sop"):
+        print("[ranker] SOP direction: no NSP 'both orders rejected' edges; --negatives nsp -> none",
+              file=sys.stderr)
+        negatives = "none"
     if a.direction == "nsp" and not has_nsp:
         sys.exit("These graphs have no NSP scores (tf-idf encoder): use --direction position or none")
     betas = [b for b in a.betas if b >= beta_min - 1e-9]
@@ -165,9 +211,14 @@ def build_grids(a, beta_min, has_nsp):
         print(f"[ranker] dropping betas below the grapher's --beta-min {beta_min}: "
               f"{sorted(set(a.betas) - set(betas))}", file=sys.stderr)
     fw = a.forward_weights if a.direction == "position" else [0.0]
-    graph_grid = [dict(beta=b, lam=l, direction=a.direction, confidence=a.confidence,
-                       allow_negative=not a.no_negative, forward_weight=f, backward_weight=1.0)
-                  for b, l, f in itertools.product(betas, a.lams, fw)]
+    negs = ([dict(negatives=negatives, neg_quantile=q, neg_weight=w)
+             for q, w in itertools.product(a.neg_quantiles, a.neg_weights)]
+            if negatives in ("dissimilar", "redundant") else [dict(negatives=negatives, neg_quantile=0, neg_weight=0)])
+    graph_grid = [{"graph": dict(beta=b, lam=l, direction=a.direction, confidence=a.confidence,
+                                 allow_negative=(negatives == "nsp" or a.direction == "position"),   # keep PacSum's negative lambda1
+                                 forward_weight=f, backward_weight=1.0),
+                   "neg": ng}
+                  for b, l, f, ng in itertools.product(betas, a.lams, fw, negs)]
     if a.ranker == "pagetrust":
         rank_grid = [dict(ranker="pagetrust", alpha=a.alpha, gamma=g, memory=m, distrust=a.distrust)
                      for g, m in itertools.product(a.gammas, a.memories)]
@@ -178,7 +229,7 @@ def build_grids(a, beta_min, has_nsp):
 
 def label(graph_grid, rank_grid, k):
     g, r = graph_grid[k // len(rank_grid)], rank_grid[k % len(rank_grid)]
-    return {**g, **r}
+    return {**g["graph"], **g["neg"], **r}
 
 
 def main(argv=None):
@@ -192,7 +243,14 @@ def main(argv=None):
     p.add_argument("--ranker", choices=["pagetrust", "pagerank", "degree"], default="pagetrust")
     p.add_argument("--direction", choices=["nsp", "position", "none"], default="nsp")
     p.add_argument("--confidence", choices=["logodds", "prob", "none"], default="logodds")
-    p.add_argument("--no-negative", action="store_true", help="drop negative edges (ablation)")
+    p.add_argument("--similarity", choices=["dot", "cosine"], default="dot")
+    p.add_argument("--negatives", choices=["nsp", "none", "dissimilar", "redundant"], default="nsp",
+                   help="source of PageTrust's distrust edges: NSP rejecting both orders (default), none, "
+                        "the least similar pairs, or the most similar (redundant) pairs")
+    p.add_argument("--neg-quantiles", type=float, nargs="+", default=[0.1],
+                   help="dissimilar / redundant: fraction of each document's pairs that become negative")
+    p.add_argument("--neg-weights", type=float, nargs="+", default=[1.0], help="scale of the negative edges")
+    p.add_argument("--no-negative", action="store_true", help="same as --negatives none")
     p.add_argument("--betas", type=float, nargs="+", default=[0.0, 0.3, 0.6])
     p.add_argument("--gammas", type=float, nargs="+", default=[0.0, 1.0, 2.0, float("inf")])
     p.add_argument("--memories", type=float, nargs="+", default=[0.0, 0.5, 0.9])
@@ -212,7 +270,8 @@ def main(argv=None):
         if not a.test_graphs:
             sys.exit("--test-graphs is required (or use --system lead)")
         meta = GraphStore(a.test_graphs).meta
-    graph_grid, rank_grid = build_grids(a, meta.get("beta_min", 0.0), meta.get("has_nsp", True))
+    graph_grid, rank_grid = build_grids(a, meta.get("beta_min", 0.0), meta.get("has_nsp", True),
+                                        meta.get("direction_model"))
     n_cfg = len(graph_grid) * len(rank_grid)
     os.makedirs(a.out, exist_ok=True)
     init = (a.dataset, graph_dirs, graph_grid, rank_grid, a.aggregate, a.system, None, a.rouge_stemmer)
@@ -223,7 +282,7 @@ def main(argv=None):
         if not a.dev_docs or (a.system == "graph" and not a.dev_graphs):
             sys.exit(f"{n_cfg} settings to choose from: give --dev-docs and --dev-graphs (or single values)")
         t0, total, n = time.time(), np.zeros(n_cfg), 0
-        with Pool(a.workers, initializer=_init, initargs=init[:6] + ("tune", a.rouge_stemmer)) as pool:
+        with Pool(a.workers, initializer=_init, initargs=init[:6] + ("tune", a.rouge_stemmer, a.similarity)) as pool:
             for res in pool.imap(_tune_doc, pc.read_docs(a.dev_docs), chunksize=4):
                 for k, v in res.items():
                     total[k] += v
@@ -242,13 +301,13 @@ def main(argv=None):
     # ---- evaluate on test
     t0, sums, n, stats = time.time(), {}, 0, {"neg": 0, "edges": 0, "tied": 0, "units": 0}
     with open(os.path.join(a.out, "predictions.jsonl"), "w", encoding="utf-8") as fout, \
-            Pool(a.workers, initializer=_init, initargs=init[:6] + ("test", a.rouge_stemmer)) as pool:
+            Pool(a.workers, initializer=_init, initargs=init[:6] + ("test", a.rouge_stemmer, a.similarity)) as pool:
         for rec in pool.imap(_test_doc, ((d, best) for d in pc.read_docs(a.test_docs)), chunksize=4):
             fout.write(json.dumps(rec, ensure_ascii=False) + "\n")
             n += 1
             g = rec["graph"]
-            stats["neg"] += g.get("negative_edges", 0)
-            stats["edges"] += g.get("negative_edges", 0) + g.get("directed", 0) + g.get("same_sentence", 0)
+            stats["neg"] += g.get("neg_entries", 0)
+            stats["edges"] += g.get("nonzero", 0)
             stats["tied"] += g.get("all_tied", False)
             stats["units"] += rec["num_units"]
             for m, v in rec.get("rouge", {}).items():
