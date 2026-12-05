@@ -46,9 +46,9 @@ def signed_graph(S, end_w, l1, l2):
 _G = {}
 
 
-def _init(dataset, name, l1, l2, beta):
+def _init(dataset, name, l1, l2, beta, gamma=1.0, memory=0.0):
     textrank._lazy("gensim")
-    _G.update(cfg=pc.summary_config(dataset), v=VARIANTS[name], l1=l1, l2=l2, beta=beta,
+    _G.update(cfg=pc.summary_config(dataset), v=VARIANTS[name], l1=l1, l2=l2, beta=beta, gamma=gamma, memory=memory,
               rouge=pc.Rouge(("rouge1", "rouge2", "rougeL", "rougeLsum")))
 
 
@@ -64,7 +64,7 @@ def _doc(doc):
         elif ranker == "pagerank":
             scores = pagerank(A, alpha=0.85)
         else:
-            scores = pagetrust(A, alpha=0.85, gamma=1.0, memory=0.0)
+            scores = pagetrust(A, alpha=0.85, gamma=_G["gamma"], memory=_G["memory"])
     _, chosen, out = summarize.build_summary(sents, np.asarray(scores, dtype=float), _G["cfg"])
     rec = {"id": doc["id"], "selected": [int(c) for c in chosen], "num_sentences": len(sents)}
     if out:
@@ -79,6 +79,8 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--baselines", default=f"/scratch/{os.environ.get('USER', '')}/NLP/results")
     p.add_argument("--variants", nargs="+", default=list(VARIANTS), choices=list(VARIANTS))
+    p.add_argument("--gamma", type=float, default=1.0, help="PageTrust conviction")
+    p.add_argument("--memory", type=float, default=0.0, help="PageTrust memory")
     p.add_argument("--workers", type=int, default=int(os.environ.get("SLURM_CPUS_PER_TASK", os.cpu_count() or 1)))
     a = p.parse_args()
     summarize.ensure_nltk([("tokenizers/punkt_tab", "punkt_tab")])
@@ -88,11 +90,12 @@ def main():
     beta, l1, l2 = t
     docs = list(pc.read_docs(a.docs))
     for name in a.variants:
-        out = os.path.join(a.out, f"dir_{name}")
+        tag = "" if (a.gamma, a.memory) == (1.0, 0.0) else f"_g{a.gamma:g}_m{a.memory:g}"
+        out = os.path.join(a.out, f"dir_{name}{tag}")
         os.makedirs(out, exist_ok=True)
         sums, n = {}, 0
         with open(os.path.join(out, "predictions.jsonl"), "w", encoding="utf-8") as f, \
-                Pool(a.workers, initializer=_init, initargs=(a.dataset, name, l1, l2, beta)) as pool:
+                Pool(a.workers, initializer=_init, initargs=(a.dataset, name, l1, l2, beta, a.gamma, a.memory)) as pool:
             for rec in pool.imap(_doc, docs, chunksize=8):
                 f.write(json.dumps(rec) + "\n")
                 n += 1

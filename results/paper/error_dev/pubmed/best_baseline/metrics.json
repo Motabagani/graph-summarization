@@ -1,0 +1,73 @@
+{
+  "method": "lexpagerank",
+  "dataset": "pubmed",
+  "split": "validation",
+  "files": [
+    "/scratch/ft2377/NLP/datasets/long_summarization/pubmed-dataset/val.txt"
+  ],
+  "documents": 300,
+  "seconds": 0.89,
+  "docs_per_sec": 335.46,
+  "converged_fraction": 1.0,
+  "mean_iterations": 23.75,
+  "method_config": {
+    "impl": "paper",
+    "threshold": 0.2,
+    "continuous": false,
+    "damping": 0.85,
+    "tol": 0.0001,
+    "max_iter": 200,
+    "init": 1.0,
+    "self_loops": true,
+    "dangling": "uniform",
+    "idf_source": "train",
+    "idf_docs": 20000,
+    "idf_cache": "/scratch/ft2377/NLP/datasets/.cache/idf_8cc03f24cbe7.json",
+    "lowercase": true,
+    "stem": false,
+    "min_sentence_words": 0
+  },
+  "summary_config": {
+    "splitter": "nltk",
+    "newline_boundaries": false,
+    "word_limit": 203,
+    "num_sentences": 0,
+    "truncate": true,
+    "order": "score"
+  },
+  "rouge_stemmer": false,
+  "tuned": {
+    "metric": "rouge1",
+    "documents": 1000,
+    "best": {
+      "threshold": 0.2
+    },
+    "best_f1": 0.40546766866110445
+  },
+  "rouge": {
+    "rouge1": {
+      "precision": 0.39576007368547683,
+      "recall": 0.4321299823413497,
+      "f1": 0.39341249595318173,
+      "n": 300
+    },
+    "rouge2": {
+      "precision": 0.14306699314757415,
+      "recall": 0.15510088263493607,
+      "f1": 0.1415393796321359,
+      "n": 300
+    },
+    "rougeL": {
+      "precision": 0.20036581218725202,
+      "recall": 0.22524718957493428,
+      "f1": 0.20110448372038617,
+      "n": 300
+    },
+    "rougeLsum": {
+      "precision": 0.3478322995419988,
+      "recall": 0.3796179175774133,
+      "f1": 0.34571317628649817,
+      "n": 300
+    }
+  }
+}

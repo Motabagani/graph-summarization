@@ -1,0 +1,504 @@
+{
+  "metric": "rouge1",
+  "documents": 150,
+  "best": {
+    "beta": 0.5,
+    "lam": 0.0,
+    "direction": "position",
+    "confidence": "logodds",
+    "allow_negative": true,
+    "forward_weight": -2.0,
+    "backward_weight": 1.0,
+    "negatives": "nsp",
+    "neg_quantile": 0,
+    "neg_weight": 0,
+    "ranker": "pagetrust",
+    "alpha": 0.85,
+    "gamma": 0.0,
+    "memory": 0.0,
+    "distrust": "binary"
+  },
+  "best_f1": 0.35652084252492583,
+  "results": [
+    {
+      "params": {
+        "beta": 0.5,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": -2.0,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 0.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.35652084252492583
+    },
+    {
+      "params": {
+        "beta": 0.5,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": -1.0,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 0.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.35652084252492583
+    },
+    {
+      "params": {
+        "beta": 0.5,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": -0.5,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 0.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.35652084252492583
+    },
+    {
+      "params": {
+        "beta": 0.5,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": 0.0,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 0.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.35652084252492583
+    },
+    {
+      "params": {
+        "beta": 0.5,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": 0.0,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 1.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.35652084252492583
+    },
+    {
+      "params": {
+        "beta": 0.5,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": -2.0,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 1.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.3510081777260245
+    },
+    {
+      "params": {
+        "beta": 0.5,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": -1.0,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 1.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.3510081777260245
+    },
+    {
+      "params": {
+        "beta": 0.5,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": -0.5,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 1.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.3510081777260245
+    },
+    {
+      "params": {
+        "beta": 0.3,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": -2.0,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 0.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.34848392614027096
+    },
+    {
+      "params": {
+        "beta": 0.3,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": -1.0,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 0.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.34848392614027096
+    },
+    {
+      "params": {
+        "beta": 0.3,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": -0.5,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 0.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.34848392614027096
+    },
+    {
+      "params": {
+        "beta": 0.3,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": 0.0,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 0.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.34848392614027096
+    },
+    {
+      "params": {
+        "beta": 0.3,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": 0.0,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 1.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.34848392614027096
+    },
+    {
+      "params": {
+        "beta": 0.2,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": -2.0,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 1.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.34637272503369165
+    },
+    {
+      "params": {
+        "beta": 0.2,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": -1.0,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 1.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.34637272503369165
+    },
+    {
+      "params": {
+        "beta": 0.2,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": -0.5,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 1.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.34637272503369165
+    },
+    {
+      "params": {
+        "beta": 0.2,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": -2.0,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 0.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.3459351198648339
+    },
+    {
+      "params": {
+        "beta": 0.2,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": -1.0,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 0.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.3459351198648339
+    },
+    {
+      "params": {
+        "beta": 0.2,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": -0.5,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 0.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.3459351198648339
+    },
+    {
+      "params": {
+        "beta": 0.2,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": 0.0,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 0.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.3459351198648339
+    },
+    {
+      "params": {
+        "beta": 0.2,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": 0.0,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 1.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.3459351198648339
+    },
+    {
+      "params": {
+        "beta": 0.3,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": -2.0,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 1.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.3452235436301602
+    },
+    {
+      "params": {
+        "beta": 0.3,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": -1.0,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 1.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.3452235436301602
+    },
+    {
+      "params": {
+        "beta": 0.3,
+        "lam": 0.0,
+        "direction": "position",
+        "confidence": "logodds",
+        "allow_negative": true,
+        "forward_weight": -0.5,
+        "backward_weight": 1.0,
+        "negatives": "nsp",
+        "neg_quantile": 0,
+        "neg_weight": 0,
+        "ranker": "pagetrust",
+        "alpha": 0.85,
+        "gamma": 1.0,
+        "memory": 0.0,
+        "distrust": "binary"
+      },
+      "f1": 0.3452235436301602
+    }
+  ]
+}

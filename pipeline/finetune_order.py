@@ -40,6 +40,7 @@ def main():
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--max-length", type=int, default=128)
     p.add_argument("--eval-frac", type=float, default=0.05)
+    p.add_argument("--fp32", action="store_true", help="train in full precision (no fp16 autocast)")
     p.add_argument("--no-train", action="store_true", help="only report pairwise accuracy of --base")
     a = p.parse_args()
 
@@ -59,7 +60,7 @@ def main():
     def logits(first, second):
         enc = tok(first, second, padding=True, truncation="longest_first", max_length=a.max_length,
                   return_tensors="pt").to(dev)
-        with torch.autocast(device_type=dev, dtype=torch.float16, enabled=dev == "cuda"):
+        with torch.autocast(device_type=dev, dtype=torch.float16, enabled=dev == "cuda" and not a.fp32):
             out = model(**enc)
         return (out.logits if a.model_type == "bert" else out.sop_logits).float()   # class 0 = in order
 
@@ -88,7 +89,7 @@ def main():
         opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01)
         steps = a.epochs * ((len(tr) + a.batch_size - 1) // a.batch_size)
         sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda t: min(1.0, (t + 1) / (0.06 * steps)) * max(0.0, (steps - t) / steps))
-        scaler = torch.cuda.amp.GradScaler(enabled=dev == "cuda")
+        scaler = torch.cuda.amp.GradScaler(enabled=dev == "cuda" and not a.fp32)
         step = 0
         for ep in range(a.epochs):
             random.Random(ep).shuffle(tr)

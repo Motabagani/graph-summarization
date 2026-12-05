@@ -1,0 +1,73 @@
+{
+  "method": "pacsum",
+  "dataset": "cnn_dailymail",
+  "split": "validation",
+  "files": [
+    "/scratch/ft2377/NLP/datasets/cnn_dailymail/cnn_dailymail/validation.csv"
+  ],
+  "documents": 300,
+  "seconds": 0.67,
+  "docs_per_sec": 445.43,
+  "converged_fraction": 1.0,
+  "mean_iterations": 0.0,
+  "method_config": {
+    "rep": "tfidf",
+    "sim": "cosine",
+    "beta": 0.0,
+    "lambda1": 0.6,
+    "lambda2": 0.4,
+    "extract_num": 3,
+    "seed": 0,
+    "bert_model": "",
+    "bert_config": "bert-base-uncased",
+    "bert_vocab": "bert-base-uncased",
+    "max_len": 60,
+    "device": "auto",
+    "batch_size": 64
+  },
+  "summary_config": {
+    "splitter": "nltk",
+    "newline_boundaries": false,
+    "word_limit": 100,
+    "num_sentences": 3,
+    "truncate": true,
+    "order": "score"
+  },
+  "rouge_stemmer": false,
+  "tuned": {
+    "metric": "rouge1",
+    "documents": 1000,
+    "best": {
+      "beta": 0.0,
+      "lambda1": 0.6,
+      "lambda2": 0.4
+    },
+    "best_f1": 0.3953616904901307
+  },
+  "rouge": {
+    "rouge1": {
+      "precision": 0.3500876443330847,
+      "recall": 0.4969900491781894,
+      "f1": 0.39540467532833856,
+      "n": 300
+    },
+    "rouge2": {
+      "precision": 0.15434456243991776,
+      "recall": 0.22365871366277215,
+      "f1": 0.175579879824403,
+      "n": 300
+    },
+    "rougeL": {
+      "precision": 0.21492525393986672,
+      "recall": 0.31096160247460164,
+      "f1": 0.2445715252190197,
+      "n": 300
+    },
+    "rougeLsum": {
+      "precision": 0.3194600595990454,
+      "recall": 0.45345841197642867,
+      "f1": 0.3608182248672555,
+      "n": 300
+    }
+  }
+}

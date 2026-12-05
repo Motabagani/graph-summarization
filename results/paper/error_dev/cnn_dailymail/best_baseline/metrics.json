@@ -1,0 +1,73 @@
+{
+  "method": "lexpagerank",
+  "dataset": "cnn_dailymail",
+  "split": "validation",
+  "files": [
+    "/scratch/ft2377/NLP/datasets/cnn_dailymail/cnn_dailymail/validation.csv"
+  ],
+  "documents": 300,
+  "seconds": 1.1,
+  "docs_per_sec": 271.83,
+  "converged_fraction": 1.0,
+  "mean_iterations": 3.4,
+  "method_config": {
+    "impl": "paper",
+    "threshold": 0.3,
+    "continuous": false,
+    "damping": 0.85,
+    "tol": 0.0001,
+    "max_iter": 200,
+    "init": 1.0,
+    "self_loops": true,
+    "dangling": "uniform",
+    "idf_source": "document",
+    "idf_docs": 50000,
+    "idf_cache": "",
+    "lowercase": true,
+    "stem": false,
+    "min_sentence_words": 0
+  },
+  "summary_config": {
+    "splitter": "nltk",
+    "newline_boundaries": false,
+    "word_limit": 100,
+    "num_sentences": 3,
+    "truncate": true,
+    "order": "score"
+  },
+  "rouge_stemmer": false,
+  "tuned": {
+    "metric": "rouge1",
+    "documents": 1000,
+    "best": {
+      "threshold": 0.3
+    },
+    "best_f1": 0.384833143632237
+  },
+  "rouge": {
+    "rouge1": {
+      "precision": 0.3484304524332694,
+      "recall": 0.4911457607238706,
+      "f1": 0.38984183989746923,
+      "n": 300
+    },
+    "rouge2": {
+      "precision": 0.15541021278272418,
+      "recall": 0.22283680259591393,
+      "f1": 0.17497232164660323,
+      "n": 300
+    },
+    "rougeL": {
+      "precision": 0.21977204159320066,
+      "recall": 0.314163897509794,
+      "f1": 0.24671791968306947,
+      "n": 300
+    },
+    "rougeLsum": {
+      "precision": 0.320237910103858,
+      "recall": 0.4514792312141982,
+      "f1": 0.3581959923568307,
+      "n": 300
+    }
+  }
+}

@@ -1,0 +1,6 @@
+104534 training pairs, 5501 held-out pairs (each used in both orders)
+[before fine-tuning] pairwise accuracy 54.7%  adjacent 62.7%  2-3 60.4%  4-7 52.7%  8-15 53.0%  16+ 53.6%
+[after epoch 1] pairwise accuracy 69.6%  adjacent 63.0%  2-3 61.9%  4-7 65.5%  8-15 70.5%  16+ 74.0%
+104534 training pairs, 5501 held-out pairs (each used in both orders)
+[before fine-tuning] pairwise accuracy 54.7%  adjacent 62.7%  2-3 60.4%  4-7 52.7%  8-15 53.0%  16+ 53.6%
+[after epoch 1] pairwise accuracy 70.7%  adjacent 62.2%  2-3 63.1%  4-7 68.9%  8-15 70.5%  16+ 74.8%

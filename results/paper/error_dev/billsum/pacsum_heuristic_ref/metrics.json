@@ -1,0 +1,99 @@
+{
+  "method": "pacsum_heuristic_ref",
+  "system": "graph",
+  "dataset": "billsum",
+  "split": "test",
+  "documents": 300,
+  "seconds": 38.47,
+  "graphs": {
+    "docs": "/scratch/ft2377/NLP/graph-summarization/work/big/billsum/dev.jsonl",
+    "encoder": "bert",
+    "model": "bert-base-uncased",
+    "pooling": "mean",
+    "direction_model": "bert-nsp",
+    "beta_min": 0.2,
+    "has_nsp": true,
+    "num_shards": 1,
+    "fp16": true
+  },
+  "settings": {
+    "beta": 0.3,
+    "lam": 0.0,
+    "direction": "position",
+    "confidence": "logodds",
+    "allow_negative": true,
+    "forward_weight": -2.0,
+    "backward_weight": 1.0,
+    "negatives": "nsp",
+    "neg_quantile": 0,
+    "neg_weight": 0,
+    "ranker": "pagetrust",
+    "alpha": 0.85,
+    "gamma": 1.0,
+    "memory": 0.0,
+    "distrust": "binary"
+  },
+  "aggregate": "max",
+  "summary_config": {
+    "splitter": "nltk",
+    "newline_boundaries": false,
+    "word_limit": 184,
+    "num_sentences": 0,
+    "truncate": true,
+    "order": "score"
+  },
+  "rouge_stemmer": false,
+  "graph_stats": {
+    "mean_units": 47.20666666666666,
+    "negative_edge_share": 0.5,
+    "all_tied_docs": 0.0
+  },
+  "tuned": {
+    "metric": "rouge1",
+    "documents": 300,
+    "best": {
+      "beta": 0.3,
+      "lam": 0.0,
+      "direction": "position",
+      "confidence": "logodds",
+      "allow_negative": true,
+      "forward_weight": -2.0,
+      "backward_weight": 1.0,
+      "negatives": "nsp",
+      "neg_quantile": 0,
+      "neg_weight": 0,
+      "ranker": "pagetrust",
+      "alpha": 0.85,
+      "gamma": 1.0,
+      "memory": 0.0,
+      "distrust": "binary"
+    },
+    "best_f1": 0.37174835454446836
+  },
+  "rouge": {
+    "rouge1": {
+      "precision": 0.3902591849787867,
+      "recall": 0.4641399990473389,
+      "f1": 0.3819332409703442,
+      "n": 292
+    },
+    "rouge2": {
+      "precision": 0.16843024206549442,
+      "recall": 0.2059367097153668,
+      "f1": 0.16477992632499647,
+      "n": 292
+    },
+    "rougeL": {
+      "precision": 0.23381978313844057,
+      "recall": 0.29731491861369413,
+      "f1": 0.2335713879023356,
+      "n": 292
+    },
+    "rougeLsum": {
+      "precision": 0.3049637617752434,
+      "recall": 0.3653807922863597,
+      "f1": 0.29820402696469,
+      "n": 292
+    }
+  }
+}

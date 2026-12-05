@@ -1,0 +1,56 @@
+{
+  "method": "oracle",
+  "dataset": "tldr17",
+  "split": "test",
+  "files": [
+    "/scratch/ft2377/NLP/datasets/tldr17/corpus-webis-tldr-17.json"
+  ],
+  "documents": 300,
+  "seconds": 0.23,
+  "docs_per_sec": 1327.88,
+  "converged_fraction": 1.0,
+  "mean_iterations": 0.0,
+  "method_config": {
+    "search": "greedy",
+    "objective": "rouge12",
+    "max_sentences": 1,
+    "stop_no_gain": true,
+    "top_k": 10,
+    "rouge_stemmer": false
+  },
+  "summary_config": {
+    "splitter": "nltk",
+    "newline_boundaries": false,
+    "word_limit": 100,
+    "num_sentences": 1,
+    "truncate": true,
+    "order": "score"
+  },
+  "rouge_stemmer": false,
+  "rouge": {
+    "rouge1": {
+      "precision": 0.26426393936542597,
+      "recall": 0.3104183490331171,
+      "f1": 0.2403491048255215,
+      "n": 279
+    },
+    "rouge2": {
+      "precision": 0.07937709233241162,
+      "recall": 0.08535157802567361,
+      "f1": 0.06725132194183872,
+      "n": 279
+    },
+    "rougeL": {
+      "precision": 0.20614667734609893,
+      "recall": 0.2520435095566353,
+      "f1": 0.18982832670109287,
+      "n": 279
+    },
+    "rougeLsum": {
+      "precision": 0.21109610324331302,
+      "recall": 0.2545448618370626,
+      "f1": 0.19279276089049052,
+      "n": 279
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "method": "pacsum",
+  "dataset": "wikihow",
+  "split": "test",
+  "files": [
+    "/scratch/ft2377/NLP/datasets/wikihow/manual/wikihowAll.csv"
+  ],
+  "documents": 300,
+  "seconds": 3.87,
+  "docs_per_sec": 77.59,
+  "converged_fraction": 1.0,
+  "mean_iterations": 0.0,
+  "method_config": {
+    "rep": "tfidf",
+    "sim": "cosine",
+    "beta": 0.0,
+    "lambda1": 0.1,
+    "lambda2": 0.9,
+    "extract_num": 0,
+    "seed": 0,
+    "bert_model": "",
+    "bert_config": "bert-base-uncased",
+    "bert_vocab": "bert-base-uncased",
+    "max_len": 60,
+    "device": "auto",
+    "batch_size": 64
+  },
+  "summary_config": {
+    "splitter": "nltk",
+    "newline_boundaries": true,
+    "word_limit": 55,
+    "num_sentences": 0,
+    "truncate": true,
+    "order": "score"
+  },
+  "rouge_stemmer": false,
+  "tuned": {
+    "metric": "rouge1",
+    "documents": 1000,
+    "best": {
+      "beta": 0.0,
+      "lambda1": 0.1,
+      "lambda2": 0.9
+    },
+    "best_f1": 0.24274840516902552
+  },
+  "rouge": {
+    "rouge1": {
+      "precision": 0.2628967524340506,
+      "recall": 0.3087892311925387,
+      "f1": 0.24801959228550416,
+      "n": 300
+    },
+    "rouge2": {
+      "precision": 0.05985775079586571,
+      "recall": 0.07527099133507496,
+      "f1": 0.05801967419861409,
+      "n": 300
+    },
+    "rougeL": {
+      "precision": 0.1601677702056906,
+      "recall": 0.2036341533738174,
+      "f1": 0.15563848558488186,
+      "n": 300
+    },
+    "rougeLsum": {
+      "precision": 0.24308493556582125,
+      "recall": 0.28797398633899524,
+      "f1": 0.23003470194547868,
+      "n": 300
+    }
+  }
+}

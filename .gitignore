@@ -23,3 +23,4 @@ ranking/results/*LOCAL_TEST*
 # team pipeline: intermediate files and Slurm logs
 work/
 pipeline/logs/
+error_cases.txt

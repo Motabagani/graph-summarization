@@ -1,0 +1,73 @@
+{
+  "method": "lexpagerank",
+  "dataset": "billsum",
+  "split": "train",
+  "files": [
+    "/scratch/ft2377/NLP/datasets/billsum/data/train-00000-of-00001.parquet"
+  ],
+  "documents": 300,
+  "seconds": 2.18,
+  "docs_per_sec": 137.38,
+  "converged_fraction": 1.0,
+  "mean_iterations": 20.7,
+  "method_config": {
+    "impl": "paper",
+    "threshold": 0.2,
+    "continuous": false,
+    "damping": 0.85,
+    "tol": 0.0001,
+    "max_iter": 200,
+    "init": 1.0,
+    "self_loops": true,
+    "dangling": "uniform",
+    "idf_source": "train",
+    "idf_docs": 20000,
+    "idf_cache": "/scratch/ft2377/NLP/datasets/.cache/idf_12238abf1ad2.json",
+    "lowercase": true,
+    "stem": false,
+    "min_sentence_words": 0
+  },
+  "summary_config": {
+    "splitter": "nltk",
+    "newline_boundaries": false,
+    "word_limit": 184,
+    "num_sentences": 0,
+    "truncate": true,
+    "order": "score"
+  },
+  "rouge_stemmer": false,
+  "tuned": {
+    "metric": "rouge1",
+    "documents": 1000,
+    "best": {
+      "threshold": 0.2
+    },
+    "best_f1": 0.41039417553046714
+  },
+  "rouge": {
+    "rouge1": {
+      "precision": 0.42261636953807624,
+      "recall": 0.48339925838940007,
+      "f1": 0.40918980750909917,
+      "n": 300
+    },
+    "rouge2": {
+      "precision": 0.1924187598486232,
+      "recall": 0.21747667098897225,
+      "f1": 0.18425781883465114,
+      "n": 300
+    },
+    "rougeL": {
+      "precision": 0.24171448100330303,
+      "recall": 0.29272620139162875,
+      "f1": 0.2381634968344055,
+      "n": 300
+    },
+    "rougeLsum": {
+      "precision": 0.32019753292243247,
+      "recall": 0.3690752918071545,
+      "f1": 0.3101312989872547,
+      "n": 300
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "method": "bert_trained",
+  "system": "graph",
+  "dataset": "wikihow",
+  "split": "all",
+  "documents": 300,
+  "seconds": 45.25,
+  "graphs": {
+    "docs": "/scratch/ft2377/NLP/graph-summarization/work/big/wikihow/dev.jsonl",
+    "encoder": "bert",
+    "model": "bert-base-uncased",
+    "pooling": "mean",
+    "direction_model": "nsp:/scratch/ft2377/models/bert-nsp-order",
+    "beta_min": 0.2,
+    "has_nsp": true,
+    "num_shards": 1,
+    "fp16": true
+  },
+  "settings": {
+    "beta": 0.5,
+    "lam": 0.0,
+    "direction": "nsp",
+    "confidence": "logodds",
+    "allow_negative": true,
+    "forward_weight": 0.0,
+    "backward_weight": 1.0,
+    "negatives": "nsp",
+    "neg_quantile": 0,
+    "neg_weight": 0,
+    "ranker": "pagetrust",
+    "alpha": 0.85,
+    "gamma": 1.0,
+    "memory": 0.5,
+    "distrust": "binary"
+  },
+  "aggregate": "max",
+  "summary_config": {
+    "splitter": "nltk",
+    "newline_boundaries": true,
+    "word_limit": 55,
+    "num_sentences": 0,
+    "truncate": true,
+    "order": "score"
+  },
+  "rouge_stemmer": false,
+  "graph_stats": {
+    "mean_units": 40.63333333333333,
+    "negative_edge_share": 0.23064664316856823,
+    "all_tied_docs": 0.0
+  },
+  "tuned": {
+    "metric": "rouge1",
+    "documents": 300,
+    "best": {
+      "beta": 0.5,
+      "lam": 0.0,
+      "direction": "nsp",
+      "confidence": "logodds",
+      "allow_negative": true,
+      "forward_weight": 0.0,
+      "backward_weight": 1.0,
+      "negatives": "nsp",
+      "neg_quantile": 0,
+      "neg_weight": 0,
+      "ranker": "pagetrust",
+      "alpha": 0.85,
+      "gamma": 1.0,
+      "memory": 0.5,
+      "distrust": "binary"
+    },
+    "best_f1": 0.22803393007218384
+  },
+  "rouge": {
+    "rouge1": {
+      "precision": 0.24208598649888458,
+      "recall": 0.28466195115799775,
+      "f1": 0.22803393007218384,
+      "n": 300
+    },
+    "rouge2": {
+      "precision": 0.047051248739614124,
+      "recall": 0.05771617366743332,
+      "f1": 0.04449204631143864,
+      "n": 300
+    },
+    "rougeL": {
+      "precision": 0.14671876081150725,
+      "recall": 0.18539922648763305,
+      "f1": 0.14196808435648567,
+      "n": 300
+    },
+    "rougeLsum": {
+      "precision": 0.2252977493723218,
+      "recall": 0.2692598160185086,
+      "f1": 0.21356076167297303,
+      "n": 300
+    }
+  }
+}

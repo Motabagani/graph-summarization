@@ -1,0 +1,73 @@
+{
+  "method": "pacsum",
+  "dataset": "pubmed",
+  "split": "validation",
+  "files": [
+    "/scratch/ft2377/NLP/datasets/long_summarization/pubmed-dataset/val.txt"
+  ],
+  "documents": 300,
+  "seconds": 1.35,
+  "docs_per_sec": 222.65,
+  "converged_fraction": 1.0,
+  "mean_iterations": 0.0,
+  "method_config": {
+    "rep": "tfidf",
+    "sim": "cosine",
+    "beta": 0.0,
+    "lambda1": 0.4,
+    "lambda2": 0.6,
+    "extract_num": 0,
+    "seed": 0,
+    "bert_model": "",
+    "bert_config": "bert-base-uncased",
+    "bert_vocab": "bert-base-uncased",
+    "max_len": 60,
+    "device": "auto",
+    "batch_size": 64
+  },
+  "summary_config": {
+    "splitter": "nltk",
+    "newline_boundaries": false,
+    "word_limit": 203,
+    "num_sentences": 0,
+    "truncate": true,
+    "order": "score"
+  },
+  "rouge_stemmer": false,
+  "tuned": {
+    "metric": "rouge1",
+    "documents": 1000,
+    "best": {
+      "beta": 0.0,
+      "lambda1": 0.4,
+      "lambda2": 0.6
+    },
+    "best_f1": 0.3999061765331145
+  },
+  "rouge": {
+    "rouge1": {
+      "precision": 0.3988719766625897,
+      "recall": 0.4297012646903979,
+      "f1": 0.39408438479313707,
+      "n": 300
+    },
+    "rouge2": {
+      "precision": 0.1566301448987813,
+      "recall": 0.1668662075360528,
+      "f1": 0.1540505735447016,
+      "n": 300
+    },
+    "rougeL": {
+      "precision": 0.20775060914064977,
+      "recall": 0.22949350619778044,
+      "f1": 0.20701399060563802,
+      "n": 300
+    },
+    "rougeLsum": {
+      "precision": 0.3551701292266913,
+      "recall": 0.38239941940085403,
+      "f1": 0.350889132740701,
+      "n": 300
+    }
+  }
+}
