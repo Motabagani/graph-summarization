@@ -1,0 +1,16 @@
+{
+  "metric": "rouge1",
+  "documents": 500,
+  "ALBERT trained (full precision)": 35.59231116347722,
+  "PacSum-heuristic reference": 34.86454778150502,
+  "difference": 0.727763381972207,
+  "ci95": [
+    0.28755866203421326,
+    1.1634759348179782
+  ],
+  "p_bootstrap": 0.0006,
+  "a_wins": 273,
+  "b_wins": 224,
+  "ties": 3,
+  "p_wilcoxon": 0.0010477058426274527
+}

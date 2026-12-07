@@ -1,0 +1,16 @@
+{
+  "metric": "rouge1",
+  "documents": 3269,
+  "ALBERT untrained": 39.92142643353191,
+  "PacSum-heuristic reference": 39.40115792754094,
+  "difference": 0.5202685059909709,
+  "ci95": [
+    0.19326405714892944,
+    0.8429613103124417
+  ],
+  "p_bootstrap": 0.0012,
+  "a_wins": 1641,
+  "b_wins": 1598,
+  "ties": 30,
+  "p_wilcoxon": 0.03811835015135596
+}
